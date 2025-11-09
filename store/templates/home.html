@@ -1,0 +1,406 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- hero section -->
+<section class="hero-section">
+    <div class="section-content slider">
+        <div class="slide active">
+            <img src="/static/image/hero 6.webp" alt="Hero Image 3" class="hero-bg">
+            <div class="hero-details1">
+                <h1 class="subtitle">Halloween 2025</h1>
+                <p class="description">Discover the Collection</p>
+                <div class="buttons">
+                    <a href="{% url 'category' 'Halloween' %}" class="btn-order-now">Browser</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="/static/image/hero 8.webp" alt="Hero Image 1" class="hero-bg">
+            <div class="hero-details1">
+                <h1 class="subtitle">Latest Stories</h1>
+                <p class="description">
+                    Discover our newest articles.
+                </p>
+                <div class="buttons">
+                    <a href="{% url 'blog' %}" class="btn-order-now">Discover</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="/static/image/hero 2.webp" alt="Hero Image 2" class="hero-bg">
+            <div class="hero-details1">
+                <h1 class="subtitle">New Catalogue</h1>
+                <p class="description">Travel Catalogue 2025 | Part 2</p>
+                <div class="buttons">
+                    <a href="{% url 'Catalogues' %}" class="btn-order-now">Explore</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="/static/image/hero 3.webp" alt="Hero Image 3" class="hero-bg">
+            <div class="hero-details2">
+                <h1 class="subtitle">Join our mailing list!</h1>
+                <p class="description">Be the first to know about new arrivals, exclusive offers and latest
+                    catalogues. Subscribe to our newsletter.</p>
+                <div class="buttons">
+                    <a href="{% url 'newslatter' %}" class="btn-order-now">Contect us</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="/static/image/hero 5.jpg" alt="Hero Image 3" class="hero-bg">
+            <div class="hero-details2">
+                <h1 class="subtitle">For Every Story Lover</h1>
+                <p class="description">Thousands of titles waiting just for you.</p>
+                <div class="buttons">
+                    <a href="{% url 'allbooks' %}" class="btn-order-now">Browse Collection</a>
+                </div>
+            </div>
+        </div>
+        <button class="prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+</section>
+<!-- New-arrivals section -->
+<section class="new-arrivals">
+    <hr class="section-divider">
+    <div class="section-content">
+        <div class="two-in-one">
+            <h2 class="section-title">NEW ARRIVALS</h2>
+            <div class="btn">
+                <button class="prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="sell-details">
+            <div class="list-of-books">
+                {% for book in new_arrival_books %}
+                {% if book.is_sale %}
+                <div class="book-card">
+                    <div class="sale">Sale</div>
+
+                    <div class="book-image">
+                        <img src="{{ book.image_front.url }}" class="front" alt="Book Front Cover">
+                        <img src="{{ book.image_back.url }}" class="back" alt="Book Back Cover">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        <p class="book-author">{{ book.author }}.</p>
+                        <p class="book-price"><strike>${{ book.price }}</strike>&nbsp;${{ book.sale_price }}</p>
+                        <a href="{% url 'book' book.id %}" class="add-cart">Read Books</a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="{{ book.image_front.url }}" class="front" alt="Book Front Cover">
+                        <img src="{{ book.image_back.url }}" class="back" alt="Book Back Cover">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        <p class="book-author">{{ book.author }}.</p>
+                        <p class="book-price">${{ book.price }}</p>
+                        <a href="{% url 'book' book.id %}" class="add-cart">Read Books</a>
+                    </div>
+                </div>
+                {% endif %}
+                {% empty %}
+                <p>No new arrivals found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <hr class="section-divider">
+</section>
+<!-- About us section -->
+<section class="about-us">
+    <div class="section-content">
+        <div class="about-details">
+            <div class="section-title-small">
+                <i>ABOUT US</i>
+            </div>
+            <div class="des">
+                <p>Book Heaven Books is an internationally renowned dealer in antiquarian & rare books and works
+                    on paper. Our specialists have over 250 years of experience between them, with particular
+                    expertise in fine illustrated books from the 15th to the 20th century, travel & voyages,
+                    natural history, modern firsts, rare children’s books, guidebooks, Hebraica & Judaica, works
+                    of Russian interest, and Islamica.</p>
+            </div>
+        </div>
+        <div class="btn-for-about">
+            <a href="{% url 'about' %}" class="btn">ABOUT US</a>
+        </div>
+    </div>
+    <hr class="section-divider-about">
+</section>
+<!-- CATALOGUE section -->
+<section class="CATALOGUE-section">
+    <div class="section-content">
+        <div class="catalogue-details">
+            <div class="section-title-small">
+                <i>NEW CATALOGUE</i>
+            </div>
+            <h3 class="text">Travel 2025 Part 2</h3>
+            <div class="catalogue-btn">
+                <a href="#" class="browser-btn">BROWSE NOW</a>
+                <a href="{% url 'Catalogues' %}" class="catalogue-btn">MORE CATALOGUE</a>
+            </div>
+        </div>
+        <div class="image-catalogue">
+            <img src="/static/image/catalogue.webp" alt="" class="image">
+        </div>
+    </div>
+    <hr class="section-divider">
+</section>
+<!-- Top section -->
+<section class="top-sell">
+    <div class="section-content">
+        <div class="two-in-one">
+            <h2 class="section-title">Top selling books</h2>
+            <div class="btn">
+                <button class="prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="sell-details">
+            <div class="list-of-books">
+                {% for book in top_selling_books %}
+                {% if book.is_sale %}
+                <div class="book-card">
+                    <div class="sale">Sale</div>
+
+                    <div class="book-image">
+                        <img src="{{ book.image_front.url }}" class="front" alt="Book Front Cover">
+                        <img src="{{ book.image_back.url }}" class="back" alt="Book Back Cover">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        <p class="book-author">{{ book.author }}.</p>
+                        <p class="book-price"><strike>${{ book.price }}</strike>&nbsp;${{ book.sale_price }}</p>
+                        <a href="{% url 'book' book.id %}" class="add-cart">Read Books</a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="{{ book.image_front.url }}" class="front" alt="Book Front Cover">
+                        <img src="{{ book.image_back.url }}" class="back" alt="Book Back Cover">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        <p class="book-author">{{ book.author }}.</p>
+                        <p class="book-price">${{ book.price }}</p>
+                        <a href="{% url 'book' book.id %}" class="add-cart">Read Books</a>
+                    </div>
+                </div>
+                {% endif %}
+                {% empty %}
+                <p>No top-selling books found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <hr class="section-divider">
+</section>
+
+<!-- Blog section -->
+<section class="Blog">
+    <div class="section-content">
+        <h2 class="section-title">THE BOND STREET BULLETIN</h2>
+        <div class="blog-details">
+            <div class="blog-image">
+                <img src="/static/image/blog1.webp" alt="" class="blog-wapper">
+                <hr class="mini-section-divider">
+                <div class="blog-all">
+                    <div class="name-blog">
+                        <p>Travel</p>
+                    </div>
+                    <div class="blog-title">
+                        Captain Cook's Voyages | The publishing phenomenon
+                    </div>
+                    <div class="author-name">
+                        <i>by Tomos Nutt</i>
+                    </div>
+                    <div class="blog-des">
+                        <p> The publishing phenomenon around Captain Cook's Voyages</p>
+                    </div>
+                    <a href="#" class="readNow">READ NOW</a>
+
+                </div>
+            </div>
+
+            <div class="blog-image">
+                <img src="/static/image/blog2.webp" alt="" class="blog-wapper">
+                <hr class="mini-section-divider">
+                <div class="blog-all">
+                    <div class="name-blog">
+                        <p>Literature</p>
+                    </div>
+                    <div class="blog-title">
+                        Behind the Door to Room 101
+                    </div>
+                    <div class="author-name">
+                        <i>by Adam Blakeney</i>
+                    </div>
+                    <div class="blog-des">
+                        <p> Orwell’s famous adage in joining the working-class cause ‘you’ve nothing to lose but
+                            your aitches’ was gloriously ironic for a man with one of the plumiest accents of
+                            his
+                            age....</p>
+                    </div>
+                    <a href="#" class="readNow">READ NOW</a>
+                </div>
+            </div>
+
+            <div class="blog-image">
+                <img src="/static/image/blog3.webp" alt="" class="blog-wapper">
+                <hr class="mini-section-divider">
+                <div class="blog-all">
+                    <div class="blog-title">
+                        Five Iconic Illustrators Who Transformed Childr...
+                    </div>
+                    <div class="author-name">
+                        <i>by Tomos Nutt</i>
+                    </div>
+                    <div class="blog-des">
+                        <p> Meet the illustrators whose distinctive styles helped shape the golden age of
+                            children’s
+                            books — turning simple stories into unforgettable visual experiences.</p>
+                    </div>
+                    <a href="#" class="readNow">READ NOW</a>
+                </div>
+            </div>
+        </div>
+        <div class="more-blog">
+            <a href="#" class="mb">MORE BLOG</a>
+        </div>
+    </div>
+    <hr class="section-divider">
+</section>
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="section-content">
+        <div class="slider-content swiper">
+            <div class="slider-wrapper">
+                <ul class="testimonials-list swiper-wrapper">
+                    <li class="testimonials swiper-slide">
+                        <img src="/static/image/tar-1.avif" alt="user image" class="user-image">
+                        <i class="feedback">
+                            "One of the best rare book shops in London. They are especially good on illustrated
+                            books – from the fifteenth to twentieth centuries."
+                        </i>
+                    </li>
+                    <li class="testimonials swiper-slide">
+                        <img src="/static/image/tar-2.avif" alt="user image" class="user-image">
+                        <i class="feedback">
+                            "Keep your eyes peeled for a collectable publication for you. Shapero Rare Books, at
+                            94 New Bond Street, is a great starting point."
+                        </i>
+                    </li>
+                    <li class="testimonials swiper-slide">
+                        <img src="/static/image/tar-3.jpg" alt="user image" class="user-image">
+                        <i class="feedback">
+                            "The antiquarian bookshop has a hushed atmosphere and is filled with leather-bound
+                            travel and history tomes."
+                        </i>
+                    </li>
+                    <li class="testimonials swiper-slide">
+                        <img src="/static/image/tar-4.avif" alt="user image" class="user-image">
+                        <i class="feedback">
+                            "ExceChildren’s books to shelve for future generations."
+                        </i>
+                    </li>
+                </ul>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-slide-button swiper-button-prev"></div>
+                <div class=" swiper-slide-button swiper-button-next"></div>
+            </div>
+        </div>
+    </div>
+    <hr class="section-divider">
+</section>
+<!-- All Books Section -->
+<section class="all-books-Section" id="all-books">
+    <div class="section-content">
+        <h2 class="section-title">VIEW BY DEPARTMENT</h2>
+        <ul class="books-list">
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books1.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Exploration-&-Travel' %}" class="book-name">Exploration & Travel</a>
+
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books2.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Rare-Literature-Books' %}" class="book-name">Rare Literature Books</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books3.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Natural-History-&-Science' %}" class="book-name">Natural History &
+                    Science</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books4.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Politics,-Philosophy-&-Economics-Books' %}" class="book-name">Politics,
+                    Philosophy & Economics Books</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books5.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Arts-&-Architecture' %}" class="book-name">Arts & Architecture</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books6.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Near-East-&-Islamic' %}" class="book-name">Near East & Islamic</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books7.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Judaica-Books' %}" class="book-name">Judaica Books</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books8.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Prints-&-Originals' %}" class="book-name">Prints & Originals</a>
+            </li>
+        </ul>
+    </div>
+    <hr class="section-divider">
+</section>
+<!-- Contact us Section -->
+<section class="contact-section" id="contact">
+    <div class="section-content">
+        <h2 class="section-title">Get in Touch with us</h2>
+        <div class="contact-details">
+            <div class="image-wrapper">
+                <img src="/static/image/newsletter.webp" alt="">
+                <div class="form-overlay">
+                    <form action="#" class="contact-form">
+                        <input type="text" placeholder="Your name" class="form-input" required>
+                        <input type="text" placeholder="Your email" class="form-input" required>
+                        <textarea placeholder="Your message" class="form-input" required></textarea>
+                        <button class="submit-button">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

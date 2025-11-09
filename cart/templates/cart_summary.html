@@ -1,0 +1,415 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .cart-section {
+        width: 100%;
+        background: #fff;
+        padding: 120px 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .cart-section .section-content {
+        width: 85%;
+        max-width: 1500px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .cart-container {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 40px;
+        align-items: flex-start;
+    }
+
+    .cart-totals {
+        flex: 0 0 20%;
+        max-height: 600px;
+        position: sticky;
+        top: 20px;
+    }
+
+    .cart-table {
+        flex: 1 1 72%;
+        overflow-y: auto;
+        max-height: 600px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        text-align: center;
+    }
+
+    th,
+    td {
+        border-bottom: 1px solid #eee;
+        height: 66px;
+        overflow: hidden;
+    }
+
+    th {
+        background: #fafafa;
+        font-weight: 700;
+        color: #222;
+    }
+
+    td:first-child {
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 120px;
+    }
+
+    td img {
+        width: 50px;
+        height: 86px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    td span {
+        flex: 1;
+        line-height: 1.4;
+        font-size: 13px;
+    }
+
+    .quantity {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .quantity .cart-select {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+        background-color: #f9f9f9;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: 70px;
+        text-align: center;
+    }
+
+    .quantity .cart-select:hover {
+        border-color: #ccc;
+        background-color: #fff;
+    }
+
+    .quantity .cart-select:focus {
+        outline: none;
+        border-color: #ffe033;
+        box-shadow: 0 0 5px rgba(255, 224, 51, 0.5);
+    }
+
+    .update-btn {
+        display: inline-block;
+        background: #fff3b0;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        vertical-align: middle;
+    }
+
+    .update-btn:hover {
+        background: #ffea70;
+    }
+
+    .remove-btn {
+        background: #ff4d4f;
+        color: #fff;
+        border: none;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+        flex-shrink: 0;
+    }
+
+    .remove-btn:hover {
+        background: #ff1a1a;
+    }
+
+    .cart-totals {
+        flex: 1 1 30%;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .cart-totals h3 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: #222;
+        font-weight: 700;
+    }
+
+    .totals-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 12px 0;
+        font-size: 1rem;
+    }
+
+    .totals-row strong {
+        color: #000;
+    }
+
+    .gift-section,
+    .coupon-section {
+        margin-top: 25px;
+    }
+
+    .cart-input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        margin-top: 8px;
+    }
+
+    .checkout-btn {
+        width: 100%;
+        background: #ffe033;
+        border: none;
+        padding: 15px;
+        font-size: 1rem;
+        border-radius: 10px;
+        font-weight: 700;
+        margin-top: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .checkout-btn:hover {
+        background: #ffd700;
+    }
+
+    .ab {
+        text-align: center;
+        margin-top: 10px;
+        margin-bottom: 50px;
+        font-family: "Alegreya", serif;
+        font-size: 50px;
+    }
+
+    .input-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .apply-btn {
+        background: #ffe033;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .apply-btn:hover {
+        background: #ffd700;
+    }
+</style>
+
+<section class="cart-section">
+    <div class="section-content">
+        <h1 class="ab">Cart</h1>
+
+        {% if cart_books %}
+        <div class="cart-container">
+            <!-- Left: Product Table -->
+            <div class="cart-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th style="padding-left: 16px;">Update Cart</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for book in cart_books %}
+                        <tr>
+                            <td style="display: flex; align-items: center; gap: 15px;">
+                                <button data-index="{{ book.id }}" class="remove-btn delete-product">&times;</button>
+                                <img src="{{ book.image_front.url }}" alt="Product Image">
+                                <span>{{ book.title }}</span>
+                            </td>
+
+                            <td>
+                                {% if book.is_sale %}
+                                ${{book.sale_price}}</p>
+                                {% else %}
+                                ${{book.price}}
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="quantity">
+                                    <select class="form-select cart-select" aria-label="Select quantity"
+                                        id="select{{book.id}}">
+                                        {% for key,value in quantities.items %}
+                                        {% if key == book.id|slugify %}
+                                        <option selected>{{ value }} </option>
+                                        {% endif %}
+                                        {% endfor %}
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                    </select>
+                                </div>
+                            </td>
+                            <td>
+                                {% for key, value in subtotals.items %}
+                                {% if key == book.id %}
+                                ${{ value }}
+                                {% endif %}
+                                {% endfor %}
+                            </td>
+
+                            <td><button type="button" data-index="{{book.id}}" class="update-btn update-cart">Update
+                                    cart</button></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+            <!-- Right: Cart Totals -->
+            <div class="cart-totals">
+                <h3>Cart totals</h3>
+                <div class="totals-row"><span>Subtotal</span><span>${{ totals }}</span></div>
+                <div class="totals-row">
+                    <span>Shipping</span>
+                    <span>Flat rate: ${{shipping}}</span>
+                </div>
+                <div class="totals-row"><strong>Total</strong><strong>${{ total }}</strong></div>
+
+                <div class="gift-section">
+                    <p>Have a gift card?</p>
+                    <div class="input-group">
+                        <input type="text" id="gift-code" class="cart-input" placeholder="Gift card number">
+                        <button id="apply-gift" class="apply-btn">Apply</button>
+                    </div>
+                </div>
+                <div class="coupon-section">
+                    <p>Have a coupon?</p>
+                    <div class="input-group">
+                        <input type="text" id="coupon-code" class="cart-input" placeholder="Enter your coupon code">
+                        <button id="apply-coupon" class="apply-btn">Apply</button>
+                    </div>
+                </div>
+                <button class="checkout-btn"><a href="{% url 'checkout' %}">Proceed to checkout</a>
+                </button>
+            </div>
+
+        </div>
+        {% else %}
+        <p>There's nothing in your cart...</p>
+        {% endif %}
+
+    </div>
+</section>
+
+<script>
+    $(document).on('click', '.update-cart', function (e) {
+        e.preventDefault();
+        var bookid = $(this).data('index');
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'cart_update' %}",
+            data: {
+                book_id: bookid,
+                book_qty: $('#select' + bookid).val(),
+                csrfmiddlewaretoken: '{{ csrf_token }}',
+                action: 'post'
+            },
+            success: function (json) {
+                location.reload();
+            },
+            error: function (xhr, errmsg, err) {
+                console.log(xhr.responseText);
+            }
+        });
+    });
+
+
+    $(document).on('click', '.delete-product', function (e) {
+        e.preventDefault();
+        // grab the product id
+        //var productid = $(this).data('index');
+
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'cart_delete' %}",
+            data: {
+                product_id: $(this).data('index'),
+                csrfmiddlewaretoken: '{{ csrf_token }}',
+                action: 'post'
+            },
+            success: function (json) {
+                //console.log(json)
+                //document.getElementById("cart_quantity").textContent = json.qty
+                location.reload();
+            },
+
+            error: function (xhr, errmsg, err) {
+
+            }
+        });
+
+    })
+
+    document.addEventListener("DOMContentLoaded", function () {
+        function applyDiscount(code) {
+            fetch(`?code=${code}`)
+                .then(response => response.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, "text/html");
+
+                    const newTotals = doc.querySelector(".cart-totals");
+                    document.querySelector(".cart-totals").innerHTML = newTotals.innerHTML;
+                });
+        }
+
+        document.getElementById("apply-gift").addEventListener("click", function () {
+            const code = document.getElementById("gift-code").value.trim();
+            if (code) applyDiscount(code);
+        });
+
+        document.getElementById("apply-coupon").addEventListener("click", function () {
+            const code = document.getElementById("coupon-code").value.trim();
+            if (code) applyDiscount(code);
+        });
+    });
+
+</script>
+{% endblock %}

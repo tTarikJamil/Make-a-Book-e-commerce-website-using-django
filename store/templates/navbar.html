@@ -1,0 +1,66 @@
+<!-- nav section -->
+<header>
+    <nav class="navbar section-content">
+        <a href="{% url 'home' %}" class="nav-logo">
+            <h3 class="logo-text">Book Heaven</h3>
+            <img src="/static/image/book-icon.png" alt="" class="logo-image">
+        </a>
+        <ul class="nav-menu">
+            <button id="menu-close-btn" class="fas fa-times"></button>
+            <li class="nav-item">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="bookOptionBtn">All Books ▾</a>
+                <ul class="popup-options" id="bookOptions">
+                    <li><a href="{% url 'category' 'Exploration-&-Travel' %}">Exploration & Travel</a></li>
+                    <li><a href="{% url 'category' 'Rare-Literature-Books' %}">Rare Literature Books</a></li>
+                    <li><a href="{% url 'category' 'Natural-History-&-Science' %}">Natural History & Science</a></li>
+                    <li><a href="{% url 'category' 'Politics,-Philosophy-&-Economics-Books' %}">Politics, Philosophy &
+                            Economics Books</a></li>
+                    <li><a href="{% url 'category' 'Arts-&-Architecture' %}">Arts & Architecture</a></li>
+                    <li><a href="{% url 'category' 'Near-East-&-Islamic' %}">Near East & Islamic</a></li>
+                    <li><a href="{% url 'category' 'Judaica-Books' %}">Judaica Books</a></li>
+                    <li><a href="{% url 'category' 'Prints-&-Originals' %}">Prints & Originals</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'Catalogues' %}" class="nav-link">Catalogues</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'blog' %}" class="nav-link">Blog</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'about' %}" class="nav-link">About us</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'sell_to_us' %}" class="nav-link">Sell to us</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'search' %}" class="nav-link">Search</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin:index' %}" class="nav-link">Admin Panel</a>
+            </li>
+
+        </ul>
+        <!-- <div class="search-box">
+            <i class="fas fa-search icon"></i>
+            <input type="text" placeholder="Enter title">
+            <button><a href="{% url 'search' %}" style="color: white;">Search</a></button>
+        </div> -->
+        <div class="shopping-list">
+            <a href="{% url 'cart_summary' %}" class="shopping-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart_quantity">{{ cart|length }}</span>
+            </a>
+        </div>
+
+        {% if request.user.is_authenticated %}
+        <a href="/logout" class="btn btn-login">Logout</a>
+        {% else %}
+        <a href="/login" class="btn btn-login">Login</a>
+        {% endif %}
+        <button id="menu-open-btn" class="fas fa-bars"></button>
+    </nav>
+</header>

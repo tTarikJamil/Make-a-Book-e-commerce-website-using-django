@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .about-section {
+        width: 100%;
+        background: #fff;
+        padding: 120px 0;
+    }
+
+    .about-section .section-content {
+        width: 85%;
+        max-width: 1500px;
+        margin: auto;
+    }
+
+    .about-card {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .about-card:hover {
+        transform: scale(1.02);
+    }
+
+    .card-image {
+        flex: 1 1 30%;
+    }
+
+    .card-image img {
+        width: 90%;
+        height: 90%;
+        object-fit: cover;
+    }
+
+    .card-text {
+        flex: 1 1 60%;
+        padding: 20px;
+    }
+
+    .card-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: #222;
+    }
+
+    .card-text p {
+        font-size: 1.05rem;
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 10px;
+        text-align: justify;
+        padding-bottom: 20px;
+    }
+
+    .card-text small {
+        color: #999;
+    }
+
+    .home,
+    .add-to-cart {
+        display: inline-block;
+        background: black;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 16px;
+        text-align: center;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        min-width: 120px;
+    }
+
+    .action-row {
+        display: flex;
+        align-items: center;
+        /* vertically center */
+        gap: 15px;
+        /* space between items */
+        margin-top: 15px;
+    }
+
+    .action-row .home,
+    .action-row .add-to-cart {
+        margin: 0;
+    }
+
+    .quantity .cart-select {
+        width: 70px;
+
+    }
+
+
+    .quantity {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .quantity .cart-select {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+        background-color: #f9f9f9;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: 70px;
+        /* fixed width for consistency */
+        text-align: center;
+    }
+
+    .quantity .cart-select:hover {
+        border-color: #ccc;
+        background-color: #fff;
+    }
+
+    .quantity .cart-select:focus {
+        outline: none;
+        border-color: #ffe033;
+        box-shadow: 0 0 5px rgba(255, 224, 51, 0.5);
+    }
+</style>
+
+
+<section class="about-section">
+    <div class="section-content">
+
+        <div class="about-card">
+            <div class="card-image">
+                <img src="{{ book.image_front.url}}" alt="Our Story">
+            </div>
+            <div class="card-text">
+                <h3>{{book.title}}</h3>
+                <p>
+                    {{book.description}}
+                </p>
+                {% if book.is_sale %}
+                <p class="book-price"><strike>${{book.price}}</strike>&nbsp ${{book.sale_price}}</p>
+                {% else %}
+                Price: ${{book.price}}
+                {% endif %}
+                <br><br>
+                <div class="action-row">
+                    <a class="home" href="{% url 'home' %}">Home</a>
+                    <!-- <button type="button" value="{{ book.id }}" class="add-to-cart" id="add-cart">Add TO Cart</button> -->
+
+                    {% if request.user.is_authenticated %}
+                    <button type="button" value="{{ book.id }}" class="add-to-cart" id="add-cart">Add to Cart</button>
+                    {% else %}
+                    <a href="/login" class="add-to-cart">Add to Cart</a>
+                    {% endif %}
+
+                    <div class="quantity">
+                        <select class="form-select cart-select" aria-label="Select quantity" id="qty-cart">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).on('click', '#add-cart', function (e) {
+        e.preventDefault();
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'cart_add' %}",
+            data: {
+                book_id: $('#add-cart').val(),
+                book_qty: $('#qty-cart option:selected').text(),
+                csrfmiddlewaretoken: '{{ csrf_token }}',
+                action: 'post'
+            },
+            success: function (json) {
+                console.log(json)
+                document.getElementById("cart_quantity").textContent = json.qty
+            },
+
+            error: function (xhr, errmsg, err) {
+            }
+        });
+    })
+</script>
+{% endblock %}

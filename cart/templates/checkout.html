@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .checkout-section {
+        width: 100%;
+        background: #f8f9fa;
+        padding: 120px 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .checkout-section .section-content {
+        width: 85%;
+        max-width: 1300px;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 40px;
+    }
+
+    .checkout-left,
+    .checkout-right {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+    }
+
+    .checkout-left h2,
+    .checkout-right h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+    }
+
+    .checkout-left form p {
+        margin-bottom: 20px;
+    }
+
+    .checkout-left label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+    .checkout-left input,
+    .checkout-left select,
+    .checkout-left textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+        transition: border-color 0.2s;
+    }
+
+    .checkout-left input:focus,
+    .checkout-left select:focus,
+    .checkout-left textarea:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+
+    .checkout-right .order-summary {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .checkout-right .total {
+        font-size: 20px;
+        font-weight: 600;
+        margin-top: 20px;
+        border-top: 1px solid #ddd;
+        padding-top: 15px;
+    }
+
+    .delivery-option {
+        margin-top: 25px;
+    }
+
+    .delivery-option label {
+        font-size: 15px;
+        color: #333;
+    }
+
+    .privacy-text {
+        margin-top: 25px;
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+    }
+
+    .terms {
+        margin-top: 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .terms label {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #333;
+    }
+
+    .terms a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    .terms a:hover {
+        text-decoration: underline;
+    }
+
+    /* Button (Link) Style */
+    .checkout-btn {
+        display: block;
+        text-align: center;
+        width: 100%;
+        padding: 14px;
+        background: #007bff;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.3s;
+        font-size: 16px;
+        margin-top: 25px;
+    }
+
+    .checkout-btn:hover:not(.disabled-link) {
+        background: #0056b3;
+    }
+
+    .disabled-link {
+        background: #ccc;
+        pointer-events: none;
+        cursor: not-allowed;
+    }
+
+</style>
+
+<section class="checkout-section">
+    <div class="section-content">
+        <!-- left side -->
+        <div class="checkout-left">
+            <h2>Billing Details</h2>
+            <form method="POST" id="checkout-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+            </form>
+        </div>
+
+        <!-- RIGHT SIDE: Order Summary -->
+        <div class="checkout-right">
+            <h2>Your Order</h2>
+            <div class="order-summary">
+                <p><strong>Items:</strong></p>
+                {% if cart_items %}
+                <ul>
+                    {% for item in cart_items %}
+                    <li>{{ item.book.title }} × {{ item.quantity }} — ${{ item.total_price }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>No items in your cart.</p>
+                {% endif %}
+                <p class="total"><strong>Total Amount:</strong> ${{ total }}</p>
+            </div>
+
+            <div class="delivery-option">
+                <label><input type="radio" name="delivery" value="home" checked> Home Delivery</label><br>
+            </div>
+
+            <p class="privacy-text">
+                Your personal data will be used to process your order, support your experience throughout this website,
+                and for other purposes described in our privacy policy.
+            </p>
+
+            <div class="terms">
+                <input type="checkbox" id="terms-checkbox">
+                <label for="terms-checkbox">
+                    I have read and agree to the website
+                    <a href="#">Terms & Conditions</a>,
+                    <a href="#">Refund</a> and
+                    <a href="#">Privacy Policies</a>.
+                </label>
+            </div>
+            <!-- place order button -->
+            <button type="submit" form="checkout-form" id="place-order-link" class="checkout-btn disabled-link">
+                Place Order
+            </button>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    const termsCheckbox = document.getElementById('terms-checkbox');
+    const placeOrderLink = document.getElementById('place-order-link');
+
+    termsCheckbox.addEventListener('change', () => {
+        if (termsCheckbox.checked) {
+            placeOrderLink.classList.remove('disabled-link');
+        } else {
+            placeOrderLink.classList.add('disabled-link');
+        }
+    });
+</script>
+{% endblock %}

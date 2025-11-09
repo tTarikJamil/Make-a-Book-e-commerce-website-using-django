@@ -1,0 +1,144 @@
+<style>
+    /* Reset margin and padding for body */
+    body, html {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden; /* Prevent horizontal scrollbar */
+        height: 100%;
+    }
+
+    .confirmation-section {
+        width: 100%;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f0f8ff, #e8f0fe);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+        box-sizing: border-box;
+    }
+
+    .confirmation-box {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        max-width: 550px;
+        width: 100%;
+        padding: 50px 40px;
+        animation: fadeIn 0.8s ease;
+        box-sizing: border-box;
+    }
+
+    .confirmation-box h1 {
+        font-size: 34px;
+        font-weight: 700;
+        color: #222;
+        margin-top: 20px;
+    }
+
+    .confirmation-box p {
+        font-size: 16px;
+        color: #555;
+        margin-top: 10px;
+        line-height: 1.6;
+    }
+
+    .confirmation-icon {
+        width: 90px;
+        height: 90px;
+        background: #4CAF50;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+        position: relative;
+        animation: popIn 0.6s ease;
+    }
+
+    .confirmation-icon::before {
+        content: '✔';
+        color: #fff;
+        font-size: 45px;
+        font-weight: bold;
+    }
+
+    .confirmation-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 28px;
+        background: #007bff;
+        color: #fff;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+
+    .confirmation-btn:hover {
+        background: #0056b3;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes popIn {
+        0% {
+            transform: scale(0.3);
+            opacity: 0;
+        }
+
+        80% {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .order-details {
+        margin-top: 25px;
+        text-align: left;
+        background: #f9fafc;
+        padding: 20px;
+        border-radius: 10px;
+        color: #444;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    .order-details strong {
+        color: #111;
+    }
+</style>
+
+
+<section class="confirmation-section">
+    <div class="confirmation-box">
+        <div class="confirmation-icon"></div>
+        <h1>Thank You!</h1>
+        <p>Your order has been placed successfully.</p>
+        <p>We’ll process your order soon. You’ll receive an email with your order details.</p>
+
+        <div class="order-details">
+            <p><strong>Order ID:</strong> #{{ order.id }}</p>
+            <p><strong>Total Amount:</strong> ${{ order.total_price }}</p>
+            <p><strong>Payment Method:</strong> {{ order.payment_method|default:"Cash on Delivery" }}</p>
+        </div>
+
+        <a href="/" class="confirmation-btn">Continue Shopping</a>
+    </div>
+</section>

@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .sell-section {
+        width: 100%;
+        background: #fff;
+        padding: 120px 0;
+    }
+
+    .sell-section .section-content {
+        width: 85%;
+        max-width: 1500px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 80px;
+    }
+
+    .sell-block {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .sell-block.reverse {
+        flex-direction: row-reverse;
+    }
+
+    .sell-image {
+        flex: 1 1 45%;
+    }
+
+    .sell-image img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .sell-image img:hover {
+        transform: scale(1.05);
+    }
+
+    .sell-text {
+        flex: 1 1 45%;
+    }
+
+    .sell-text h2 {
+        font-size: 2rem;
+        color: #222;
+        margin-bottom: 15px;
+        font-weight: 700;
+        font-family: "Alegreya", serif;
+    }
+
+    .sell-text p {
+        font-size: 1.05rem;
+        color: #555;
+        line-height: 1.8;
+    }
+
+    .sell-form-section {
+        background: #f9f9f9;
+        padding: 80px 0;
+    }
+
+    .form-card {
+        background: #fff;
+        padding: 40px 50px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        width: 85%;
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .form-card h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111;
+        margin-bottom: 10px;
+    }
+
+    .form-card p {
+        color: #555;
+        font-size: 1rem;
+        margin-bottom: 35px;
+    }
+
+
+    .sell-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .form-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sell-form label {
+        font-weight: 600;
+        color: #222;
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+    }
+
+    .sell-form input {
+        padding: 10px 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 1rem;
+        color: #333;
+        background: #f8f8f8;
+        transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .sell-form input:focus {
+        background: #fff;
+        border-color: #000;
+        outline: none;
+    }
+
+    .btn-submit {
+        background: #000;
+        color: #fff;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        align-self: flex-start;
+        transition: background 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        background: #333;
+    }
+
+
+    @media (max-width: 700px) {
+        .form-row {
+            flex-direction: column;
+        }
+
+        .btn-submit {
+            align-self: center;
+        }
+    }
+
+    .ab {
+        text-align: center;
+        margin-top: 10px;
+        margin-bottom: 50px;
+        font-family: "Alegreya", serif;
+    }
+</style>
+
+<section class="sell-section">
+    <h1 class="ab">Sell to us</h1>
+    <div class="section-content">
+        <!-- Block 1 -->
+        <div class="sell-block">
+            <div class="sell-image">
+                <img src="{% static 'image/sell1.webp' %}" alt="Why Sell With Us">
+            </div>
+            <div class="sell-text">
+                <h2>We buy rare and first editions</h2>
+                <p>
+                    Book Heaven is always interested in acquiring rare books and first editions, of a similar
+                    quality to those found on our website, from single volumes to entire libraries. Read the following
+                    information on selling rare books and first editions to Shapero.
+
+                    We pay promptly and are able to pay in Pounds Sterling or US Dollars.
+
+                    If you're in possession of a first edition or rare book to sell, please complete the form below and
+                    our team will be in touch shortly.
+                </p>
+            </div>
+        </div>
+        <div class="sell-block reverse">
+            <div class="sell-image">
+                <img src="{% static 'image/sell2.webp' %}" alt="Our Process">
+            </div>
+            <div class="sell-text">
+                <h2>What you need to tell us </h2>
+                <p>
+                <ul>
+                    <li><strong>Author –</strong> the author’s name as it appears on the title page.</li>
+                    <li><strong>Title –</strong> as it appears on the printed title page (not the front cover).</li>
+                    <li><strong>Edition –</strong> the edition number (if given).</li>
+                    <li><strong>Date & Place –</strong> the place of publication, the name of the publisher, and the
+                        date.</li>
+                    <li><strong>Binding –</strong> is it leather or cloth; does it have a dust jacket?</li>
+                    <li><strong>Defects –</strong> are there any defects (torn pages, chipped dust jacket, stains)?</li>
+                </ul>
+
+                <p>We suggest taking a moment to peruse our guide <em>'Finding the Value of Rare Books'</em> prior to
+                    offering your books for sale to us.</p>
+
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="sell-form" class="sell-form-section">
+    <div class="section-content">
+        <div class="form-card">
+            <h2>Sell to Us</h2>
+            <p>Please complete the form below, if we are interested our team will contact you.</p>
+
+            <form class="sell-form" method="post" action="#">
+                {% csrf_token %}
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First name *</label>
+                        <input type="text" name="first_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last name *</label>
+                        <input type="text" name="last_name" required>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="email" required>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Author's name *</label>
+                        <input type="text" name="author_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Title *</label>
+                        <input type="text" name="book_title" required>
+                    </div>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Edition / printing statement (if any)</label>
+                        <input type="text" name="edition">
+                    </div>
+                    <div class="form-group">
+                        <label>Publisher / printer (as on title page) *</label>
+                        <input type="text" name="publisher" required>
+                    </div>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Place of publication *</label>
+                        <input type="text" name="place" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Publication date *</label>
+                        <input type="text" name="pub_date" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

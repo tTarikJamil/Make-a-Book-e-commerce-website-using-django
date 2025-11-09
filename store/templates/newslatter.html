@@ -1,0 +1,154 @@
+<style>
+    .newsletter-section {
+        background: #f9f9f9;
+        padding: 80px 0;
+    }
+
+    .newsletter-container {
+        width: 85%;
+        max-width: 1000px;
+        margin: auto;
+        background: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .newsletter-container h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .newsletter-container p {
+        color: #555;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .cart-input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+
+    .checkbox-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .checkbox-group label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.95rem;
+    }
+
+    .format-section label,
+    .permissions label {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .privacy-note {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 10px;
+    }
+
+    .checkout-btn {
+        padding: 6px 12px;
+        background: black;
+        color: white;
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+    }
+</style>
+<section class="newsletter-section">
+    <div class="newsletter-container">
+        <h2>Subscribe to Our Newsletter</h2>
+        <p>Thank you for choosing to receive email communications and/or newsletters from Book Heaven.</p>
+
+        <form class="newsletter-form">
+            <!-- Basic Info -->
+            <div class="form-row">
+                <input type="text" class="cart-input" placeholder="First Name">
+                <input type="text" class="cart-input" placeholder="Last Name">
+            </div>
+
+            <div class="form-row">
+                <input type="email" class="cart-input" placeholder="Email Address">
+            </div>
+
+            <div class="form-row">
+                <textarea class="cart-input" rows="3" placeholder="Please comment"></textarea>
+            </div>
+
+            <!-- Interests -->
+            <div class="interests">
+                <h3>Interests</h3>
+                <div class="checkbox-group">
+                    <label><input type="checkbox"> All Books</label>
+                    <label><input type="checkbox"> Travel</label>
+                    <label><input type="checkbox"> Guidebooks</label>
+                    <label><input type="checkbox"> Near East and Islamica</label>
+                    <label><input type="checkbox"> Natural History and Science</label>
+                    <label><input type="checkbox"> Literature and History</label>
+                    <label><input type="checkbox"> Modern First Editions</label>
+                    <label><input type="checkbox"> Children’s and Illustrated Books</label>
+                    <label><input type="checkbox"> Private Press and Fine Printing</label>
+                    <label><input type="checkbox"> Judaica and Hebraica</label>
+                    <label><input type="checkbox"> Russia</label>
+                    <label><input type="checkbox"> Performing Arts</label>
+                    <label><input type="checkbox"> Arts and Architecture</label>
+                    <label><input type="checkbox"> Photobooks</label>
+                </div>
+            </div>
+
+            <!-- Gallery Interests -->
+            <div class="interests">
+                <h3>Book Heaven Gallery - Interests</h3>
+                <div class="checkbox-group">
+                    <label><input type="checkbox"> Decorative Prints</label>
+                    <label><input type="checkbox"> Photography</label>
+                    <label><input type="checkbox"> Modern & Contemporary Prints [Book Heven Modern]</label>
+                </div>
+            </div>
+
+            <!-- Preferred Format -->
+            <div class="format-section">
+                <h3>Preferred Format</h3>
+                <label><input type="radio" name="format"> HTML</label>
+                <label><input type="radio" name="format"> Plain-text</label>
+            </div>
+
+            <!-- Permissions -->
+            <div class="permissions">
+                <h3>E-marketing Permissions</h3>
+                <p>Books Heaven will use the information you provide on this form to be in touch with you and to
+                    provide updates and marketing. Please let us know all the ways you would like to hear from us:</p>
+                <label><input type="checkbox"> Marketing Emails</label>
+                <p class="privacy-note">
+                    You can change your mind at any time by clicking the unsubscribe link in the footer of any email you
+                    receive from us,
+                    or by contacting us at <a href="mailto:rarebooks@shapero.com">books@heaven.com</a>.
+                    We will treat your information with respect. For more information, please visit our website.
+                </p>
+            </div>
+
+            <button type="submit" class="checkout-btn">Subscribe</button>
+        </form>
+    </div>
+</section>

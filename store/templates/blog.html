@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .Blog {
+        margin-bottom: 50px;
+    }
+
+    .section-title {
+        padding: 120px 0px 40px;
+        text-align: center;
+    }
+</style>
+
+<section class="Blog">
+    <div class="section-content">
+        <h2 class="section-title">THE BOND STREET BULLETIN</h2>
+        <div class="blog-details">
+            <div class="blog-image">
+                <img src="/static/image/blog1.webp" alt="" class="blog-wapper">
+                <hr class="mini-section-divider">
+                <div class="blog-all">
+                    <div class="name-blog">
+                        <p>Travel</p>
+                    </div>
+                    <div class="blog-title">
+                        Captain Cook's Voyages | The publishing phenomenon
+                    </div>
+                    <div class="author-name">
+                        <i>by Tomos Nutt</i>
+                    </div>
+                    <div class="blog-des">
+                        <p> The publishing phenomenon around Captain Cook's Voyages</p>
+                    </div>
+                    <a href="#" class="readNow">READ NOW</a>
+
+                </div>
+            </div>
+
+            <div class="blog-image">
+                <img src="/static/image/blog2.webp" alt="" class="blog-wapper">
+                <hr class="mini-section-divider">
+                <div class="blog-all">
+                    <div class="name-blog">
+                        <p>Literature</p>
+                    </div>
+                    <div class="blog-title">
+                        Behind the Door to Room 101
+                    </div>
+                    <div class="author-name">
+                        <i>by Adam Blakeney</i>
+                    </div>
+                    <div class="blog-des">
+                        <p> Orwell’s famous adage in joining the working-class cause ‘you’ve nothing to lose but
+                            your aitches’ was gloriously ironic for a man with one of the plumiest accents of
+                            his
+                            age....</p>
+                    </div>
+                    <a href="#" class="readNow">READ NOW</a>
+                </div>
+            </div>
+
+            <div class="blog-image">
+                <img src="/static/image/blog3.webp" alt="" class="blog-wapper">
+                <hr class="mini-section-divider">
+                <div class="blog-all">
+                    <div class="blog-title">
+                        Five Iconic Illustrators Who Transformed Childr...
+                    </div>
+                    <div class="author-name">
+                        <i>by Tomos Nutt</i>
+                    </div>
+                    <div class="blog-des">
+                        <p> Meet the illustrators whose distinctive styles helped shape the golden age of
+                            children’s
+                            books — turning simple stories into unforgettable visual experiences.</p>
+                    </div>
+                    <a href="#" class="readNow">READ NOW</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

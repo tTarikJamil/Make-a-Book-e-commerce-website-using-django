@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .about-section {
+        width: 100%;
+        background: #fff;
+        padding: 120px 0;
+    }
+
+    .about-section .section-content {
+        width: 85%;
+        max-width: 1500px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 80px;
+    }
+
+    .about-block {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .about-block.reverse {
+        flex-direction: row-reverse;
+    }
+
+    .about-image {
+        flex: 1 1 45%;
+    }
+
+    .about-image img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .about-image img:hover {
+        transform: scale(1.05);
+    }
+
+    .about-text {
+        flex: 1 1 45%;
+    }
+
+    .about-text h2 {
+        font-size: 2rem;
+        color: #222;
+        margin-bottom: 15px;
+        font-weight: 700;
+        font-family: "Alegreya", serif;
+    }
+
+    .about-text p {
+        font-size: 1.05rem;
+        color: #555;
+        line-height: 1.8;
+    }
+
+    .proud-section {
+        background: #f9f9f9;
+        padding: 80px 0;
+        text-align: center;
+    }
+
+    .proud-section .section-content {
+        width: 85%;
+        max-width: 1500px;
+        margin: auto;
+    }
+
+    .proud-section h2 {
+        font-size: 2.3rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+    }
+
+    .proud-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .proud-gallery img {
+        width: 170px;
+        height: 165px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .proud-gallery img:hover {
+        transform: scale(1.05);
+    }
+
+    .ab {
+        text-align: center;
+        margin-top: 10px;
+        margin-bottom: 50px;
+        font-family: "Alegreya", serif;
+    }
+</style>
+
+<section class="about-section">
+    <h1 class="ab">About us</h1>
+    <div class="section-content">
+        <div class="about-block">
+            <div class="about-image">
+                <img src="{% static 'image/about1.webp' %}" alt="Our Story">
+            </div>
+            <div class="about-text">
+                <h2>The Only Rare Book Shop on Bond Street</h2>
+                <p>
+                    Book Heaven is an internationally renowned dealer in antiquarian & rare books and works on
+                    paper. Our specialists have over 250 years of experience between them, with particular expertise in
+                    fine illustrated books from the 15th to the 20th century, travel & voyages, natural history, modern
+                    firsts, rare children’s books, guidebooks, Hebraica & Judaica, Eastern European, and Islamica.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-block reverse">
+            <div class="about-image">
+                <img src="{% static 'image/about2.webp' %}" alt="Our Mission">
+            </div>
+            <div class="about-text">
+                <h2>Our Founder & CEO</h2>
+                <p>
+                    Book Heaven is a renowned international dealer in rare books and works on paper. He began his
+                    career in 1979 selling books at Gray’s Antiques Market in Mayfair, moving to a purpose-designed
+                    gallery in Holland Park in 1989, before returning to Mayfair in 1996. His specialist knowledge lies
+                    primarily in works of Natural History, Travel and Literature, but his years in the rare book world
+                    and his enthusiasm for printed books and works on paper make him a font of knowledge.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="proud-section">
+    <div class="section-content">
+        <h2>Proud Member of</h2>
+        <div class="proud-gallery">
+            <img src="{% static 'image/member2.avif' %}" alt="Member 2">
+            <img src="{% static 'image/member3.avif' %}" alt="Member 3">
+            <img src="{% static 'image/member4.avif' %}" alt="Member 4">
+            <img src="{% static 'image/member5.avif' %}" alt="Member 5">
+            <img src="{% static 'image/member6.avif' %}" alt="Member 6">
+        </div>
+    </div>
+</section>
+
+{% endblock %}

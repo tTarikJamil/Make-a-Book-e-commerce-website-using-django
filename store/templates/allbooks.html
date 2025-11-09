@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .section-title {
+        padding: 92px 0px 25px;
+    }
+
+    .section-content {
+        padding: 15px 20px;
+    }
+</style>
+
+<section class="all-books-Section">
+    <div class="section-content">
+        <h2 class="section-title">VIEW BY DEPARTMENT</h2>
+        <ul class="books-list">
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books1.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Exploration-&-Travel' %}" class="book-name">Exploration & Travel</a>
+
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books2.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Rare-Literature-Books' %}" class="book-name">Rare Literature Books</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books3.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Natural-History-&-Science' %}" class="book-name">Natural History &
+                    Science</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books4.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Politics,-Philosophy-&-Economics-Books' %}" class="book-name">Politics,
+                    Philosophy & Economics Books</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books5.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Arts-&-Architecture' %}" class="book-name">Arts & Architecture</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books6.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Near-East-&-Islamic' %}" class="book-name">Near East & Islamic</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books7.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Judaica-Books' %}" class="book-name">Judaica Books</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/all-books8.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Prints-&-Originals' %}" class="book-name">Prints & Originals</a>
+            </li>
+        </ul>
+    </div>
+</section>
+
+
+{% endblock %}

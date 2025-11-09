@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .search-section {
+        width: 100%;
+        background-color: #f9f9f9;
+        padding: 180px 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .search-container {
+        width: 90%;
+        max-width: 75vw;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 40px 30px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        text-align: center;
+    }
+
+    .search-container h4 {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+        font-family: "Alegreya", serif;
+    }
+
+    .search-input {
+        width: 100%;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        padding: 12px 15px;
+        font-size: 1rem;
+        margin-bottom: 20px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .search-input:focus {
+        border-color: #6c757d;
+        box-shadow: 0 0 6px rgba(108, 117, 125, 0.4);
+        outline: none;
+    }
+
+    .search-button {
+        background-color: #343a40;
+        color: #fff;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .search-button:hover {
+        background-color: #212529;
+    }
+
+    /* Message area under the card */
+    .search-result {
+        margin-top: 30px;
+        font-size: 1.1rem;
+        color: #333;
+        text-align: center;
+        font-family: "Alegreya", serif;
+    }
+
+    .highlight {
+        font-weight: bold;
+        color: #212529;
+    }
+
+    .add-cart {
+        padding: 5px 5px;
+    }
+</style>
+
+<section class="search-section">
+    <div class="search-container">
+        <h4>Search Products</h4>
+        <form method="POST" action="{% url 'search' %}">
+            {% csrf_token %}
+            <input type="text" class="search-input" name="searched" placeholder="Search For Products">
+            <button type="submit" class="search-button">Search Products</button>
+        </form>
+    </div>
+
+    {% if searched %}
+    {% for book in searched %}
+    <div class="search-result">
+        <div class="sell-details">
+            <div class="list-of-books">
+                {% if book.is_sale %}
+                <div class="book-card">
+                    <div class="sale">Sale</div>
+
+                    <div class="book-image">
+                        <img src="{{ book.image_front.url }}" class="front" alt="Book Front Cover">
+                        <img src="{{ book.image_back.url }}" class="back" alt="Book Back Cover">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        <p class="book-author">{{ book.author }}.</p>
+                        <p class="book-price"><strike>${{ book.price }}</strike>&nbsp;${{ book.sale_price }}</p>
+                        <a href="{% url 'book' book.id %}" class="add-cart">Read Books</a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="{{ book.image_front.url }}" class="front" alt="Book Front Cover">
+                        <img src="{{ book.image_back.url }}" class="back" alt="Book Back Cover">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        <p class="book-author">{{ book.author }}.</p>
+                        <p class="book-price">${{ book.price }}</p>
+                        <a href="{% url 'book' book.id %}" class="add-cart">Read Books</a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .section-title {
+        padding: 92px 0px 25px;
+        text-align: center;
+        font-family: "Alegreya", serif;
+        font-size: 40px;
+    }
+
+    .section-content {
+        padding: 15px 20px;
+    }
+
+    .catelogue-Section .books-list {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 20px;
+        text-align: center;
+    }
+
+    .catelogue-Section .books-item {
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .catelogue-Section .books-image-wrapper {
+        width: 90%;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.2);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .catelogue-Section .books-item .books-image {
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        object-fit: cover;
+        display: block;
+    }
+
+    .books-item .book-name {
+        font-size: 15px;
+        color: gray;
+        margin-top: 8px;
+        display: block;
+    }
+</style>
+
+
+<section class="catelogue-Section">
+    <div class="section-content">
+        <h2 class="section-title">Catalogues</h2>
+        <ul class="books-list">
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/cat1.avif" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Travel-Catalogue-2025-part-2' %}" class="book-name">Travel Catalogue 2025 |
+                    Part
+                    2</a>
+
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/cat2.avif" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Melbourne-Rare-Book-Fair-2025' %}" class="book-name">Melbourne Rare Book
+                    Fair
+                    2025</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/cat3.avif" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Science-&-Medicine-Catalogue-2025' %}" class="book-name">Science & Medicine
+                    Catalogue 2025</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/cat4.avif" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Showcase-2025' %}" class="book-name">Showcase 2025
+                    | Catalogue</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/cat5.webp" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Judaica-&-Hebraica-Catalogue-2025' %}" class="book-name">Judaica & Hebraica
+                    Catalogue
+                    2025</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/cat6.avif" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Travel-Catalogue-2025-part-1' %}" class="book-name">Travel Catalogue 2025 |
+                    Part
+                    1</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/cat7.avif" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Asia-Illustrated-Catalogue-2024' %}" class="book-name">Asia Illustrated
+                    Catalogue 2024</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/cat8.avif" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Abu-Dhabi-Art-2024' %}" class="book-name">Abu Dhabi Art 2024</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/cat9.avif" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'Summer-2024-Catalogue' %}" class="book-name">Summer 2024 Catalogue</a>
+            </li>
+            <li class="books-item">
+                <div class="books-image-wrapper">
+                    <img src="/static/image/cat10.avif" alt="books" class="books-image">
+                </div>
+                <a href="{% url 'category' 'The-Pelster-Collection' %}" class="book-name">The Pelster Collection</a>
+            </li>
+        </ul>
+    </div>
+</section>
+
+
+{% endblock %}
